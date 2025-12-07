@@ -1,0 +1,21 @@
+services:
+    ollama:
+        image: ollama/ollama:latest
+        ports:
+            - "11434:11434"
+        volumes:
+            - ollama-data:/root/.ollama
+
+    backend:
+        build: ./backend
+        volumes:
+            - ./backend:/app
+        environment:
+            OLLAMA_HOST: http://ollama:11434
+        depends_on:
+            - ollama
+        ports:
+            - "8000:8000"
+
+volumes:
+    ollama-data:
